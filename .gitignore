@@ -1,0 +1,30 @@
+# Local runtime/state (never commit real project state or credentials)
+.legion/
+.env
+.env.*
+*.pem
+*.key
+*.token
+
+# Tools/dependencies/build outputs
+node_modules/
+.tools/
+.secrets/
+.publish/
+dist/
+coverage/
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Never publish internal raw materials or third-party full texts
+sources/
+library/
+review/
+research/**/evidence/
+research/**/_meta/
+research/**/_tools/
