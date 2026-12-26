@@ -2,9 +2,9 @@
 
 > **让全新上下文的 LLM 能够像一支可靠的软件工程小队一样：自己定目标、拆工作、留决策、拿证据、做交付、积累经验。**
 
-**Status: public design preview (pre-alpha).** This repository currently publishes a sanitized design baseline and evaluation seeds, not a finished plugin. No production-readiness or effectiveness claim is made. See [Roadmap](docs/ROADMAP.md).
+**Status: public alpha.** This repository publishes a sanitized design baseline, evaluation seeds, and the first host-only DSH plugin (`0.1.0-alpha.1`, advisory ledger tools only). No production-readiness or effectiveness claim is made. See [Roadmap](docs/ROADMAP.md).
 
-English abstract: *Softdev Legion is a planned DeepSeek Harness plugin that turns fresh-context LLM sessions into disciplined software delivery loops: a source/status/supersession-aware decision ledger, a claim-matched and fresh evidence ledger, risk-adaptive review gates, and an experience-to-skill flywheel. This repo currently contains the sanitized public design baseline.*
+English abstract: *Softdev Legion is an early DeepSeek Harness plugin that turns fresh-context LLM sessions toward disciplined software delivery: a source/status/supersession-aware decision ledger, a claim-matched and fresh evidence ledger, risk-adaptive review gates (planned), and an experience-to-skill flywheel (planned). The current alpha only records ledgers and shows advisory warnings; it does not hard-enforce gates.*
 
 ## 为什么做这个
 
@@ -45,6 +45,7 @@ English abstract: *Softdev Legion is a planned DeepSeek Harness plugin that turn
 | [docs/EVALUATION.md](docs/EVALUATION.md) | 来自脱敏实战的 E01–E14 故障注入种子 + N01–N05 良性对照 |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | 分阶段实现与验收；当前什么都没宣称“已验证” |
 | [docs/PROVENANCE.md](docs/PROVENANCE.md) | 公开来源、引用边界、脱敏策略 |
+| [packages/dsh-softdev-legion](packages/dsh-softdev-legion/README.md) | **可运行的 0.1.0-alpha.1 host-only 插件**：4 个台账工具 + 短提示；离线测试 4/4；已在本机 DSH 0.3.0-rc.5 激活（仅建议性，无 hook 硬门） |
 
 ## 设计立场（短版）
 
@@ -59,7 +60,9 @@ English abstract: *Softdev Legion is a planned DeepSeek Harness plugin that turn
 
 ## 当前状态与边界
 
-- 尚未发布可安装的 DSH bundle；本仓库是**设计基线 + 评测种子**。
+- **已发布 0.1.0-alpha.1**：host-only DSH bundle，提供 `legion_init` / `legion_decide` / `legion_evidence` / `legion_status`，把决策/需求与证据记录到项目 cwd 的 `.legion/state.json`。它只做**记录与建议性提醒**；**没有运行时 hook 硬门禁**、没有证明任何声明、没有做真实对照评估。
+- 已在本机 DSH `0.3.0-rc.5` 用本地目录安装：工具 schema 与短系统段实际出现在会话中，`legion_status` 在当前无状态工作区返回“未初始化”。离线 `node --test` 4/4 通过；真实 DSH 环境里尚未执行一次完整的 init→decide→evidence→status 回放（当前会话 cwd 不是装它的目标项目，不在此处写状态）。这是下一步验证项，不冒充完成。
+- 我们的观点来自经典软件工程、公开 AI/Agent 工程资料，以及一份已脱敏的实战复盘。**这些资料大多是规范/经验同向，不是受控因果证据。** 见 [PROVENANCE](docs/PROVENANCE.md)。
 - 我们的观点来自经典软件工程、公开 AI/Agent 工程资料，以及一份已脱敏的实战复盘。**这些资料大多是规范/经验同向，不是受控因果证据。** 见 [PROVENANCE](docs/PROVENANCE.md)。
 - 本仓库**不包含**：内部复盘原件、个人/组织路径与账号、内部字段/阈值、第三方书籍全文或受限样章。公开发布只保留去标识的规则与场景。
 - 欢迎批评与反例，尤其是“哪些规则会误伤正常流程”“哪些字段会变成新官僚表单”。
@@ -68,7 +71,7 @@ English abstract: *Softdev Legion is a planned DeepSeek Harness plugin that turn
 
 - 请勿在 issue/PR/commit 中粘贴 Token、密码、内部主机、客户数据或受限版权材料。
 - 提交设计/规则时请附：触发条件、期望行为、反例/负触发、可观察验收、依据或“设计判断（未验证）”。
-- 涉及真实 BUG 场景请先脱敏；项目仍在设计阶段，规则不追求数量。
+- 涉及真实 BUG 场景请先脱敏；项目仍在早期，规则不追求数量。
 
 ## License
 

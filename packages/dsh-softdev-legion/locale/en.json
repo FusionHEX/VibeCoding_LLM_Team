@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Softdev Legion (alpha)",
+    "description": "Advisory decision and evidence ledgers for software work: record requirements, decisions, supersession and claim-matched evidence in .legion/state.json. Advisory only; no runtime hard gates yet."
+  }
+}

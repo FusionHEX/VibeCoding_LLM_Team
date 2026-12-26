@@ -1,0 +1,41 @@
+{
+  "name": "dsh-softdev-legion",
+  "version": "0.1.0-alpha.1",
+  "private": true,
+  "type": "module",
+  "description": "Advisory decision-and-evidence ledger tools for DeepSeek Harness software work (alpha).",
+  "license": "MIT",
+  "author": "FusionHEX",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FusionHEX/VibeCoding_LLM_Team.git",
+    "directory": "packages/dsh-softdev-legion"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "locale/*.json",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --check index.js && node --check lib/ledger.js"
+  },
+  "engines": {
+    "node": ">=22",
+    "dsh": "^0.3.0-rc.5"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+- insert:
+    - id: softdev-legion
+      name: 'dsh-softdev-legion'
+      config: {}

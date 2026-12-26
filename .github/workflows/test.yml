@@ -1,0 +1,24 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Syntax check
+        run: |
+          node --check packages/dsh-softdev-legion/index.js
+          node --check packages/dsh-softdev-legion/lib/ledger.js
+      - name: Offline ledger and registration tests
+        run: node --test packages/dsh-softdev-legion/tests/*.test.mjs
