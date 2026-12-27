@@ -1,5 +1,5 @@
 /**
- * dsh-softdev-legion 0.1.0-alpha.1 — a host-only, dependency-free DSH bundle.
+ * dsh-softdev-legion 0.1.0-alpha.2 — a host-only, dependency-free DSH bundle.
  *
  * What this alpha DOES:
  *   - injects a short advisory workflow section;
@@ -28,6 +28,10 @@ const ADVISORY_TEXT = [
   'Start with legion_status or legion_init. Do not treat proposal/pending records as authority for implementation or release.',
   'Record completed claims with legion_evidence: include the object reference (commit/build/hash), method, environment, independence (I0–I3) and gaps.',
   'Evidence on a different object is stale. I0 self-check and I1 same-model recheck are not independent verification.',
+  'Before starting: re-check the issue is still open and has no linked PR, and verify the real release branch (e.g. Actions head_branch) instead of assuming the default branch.',
+  'Longwalk/parallel: isolate directory, branch, temp, venv and caches per task; treat shared resources (drive letters, shared caches, API quota) as leases.',
+  'Evidence levels: static → compile → tests → fail-on-old-code → real device. State what was not run; action_required CI is neither pass nor fail.',
+  'Record Problems/blockers in NOTES (phenomenon → workaround → config/scheduler fix); the lead promotes shared environment fixes globally.',
   'These tools record your assertions and advisory warnings; they do not prove a claim and do not hard-enforce gates.',
 ].join('\n');
 

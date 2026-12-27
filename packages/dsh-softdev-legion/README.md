@@ -1,6 +1,6 @@
 # dsh-softdev-legion · alpha
 
-**状态**：`0.1.0-alpha.1` · 公开设计预览的首个 host-only 插件。  
+**状态**：`0.1.0-alpha.2` · 公开设计预览的首个 host-only 插件。  
 **不是**：完整“软开铁军”；当前不拦截工具调用，不证明证据真实，也不证明任何效果。
 
 一个无需构建、无第三方依赖的 DeepSeek Harness bundle：给 LLM 四个模型工具与一段极短的提示，用于记录并检查 `.legion/state.json` 中的两类台账：
@@ -56,5 +56,5 @@ node --check packages/dsh-softdev-legion/lib/ledger.js
 ## 下一步
 
 - M0.4+：完整 core schema/迁移/并发；M0.5 的输入校验与当前对象轮换；runtime hooks 仅在逐条验证后加。
-- 用 `docs/EVALUATION.md` 的 E01–E14/N01–N05 回放，先证明不会误拦正常任务，再谈硬门。
+- 用 `docs/EVALUATION.md` 的 E01–E18/N01–N06 回放，先证明不会误拦正常任务，再谈硬门。
 - 公开版不包含任何真实项目状态；`.legion/` 已在根 `.gitignore` 排除。

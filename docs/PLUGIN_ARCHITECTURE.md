@@ -1,6 +1,6 @@
 # DeepSeek Harness 插件：当前 alpha 与目标形态
 
-**当前版本**：`0.1.0-alpha.1`（host-only，无第三方依赖）位于 [packages/dsh-softdev-legion](../packages/dsh-softdev-legion/README.md)。  
+**当前版本**：`0.1.0-alpha.2`（host-only，无第三方依赖）位于 [packages/dsh-softdev-legion](../packages/dsh-softdev-legion/README.md)。
 **一句话**：已能工作的只是“决策/证据台账记录 + 极短提示 + 建议性检查”。**运行时硬门禁、复杂编排、经验飞轮与评估都还没有实现**。
 
 ---
